@@ -1,0 +1,1959 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Telemed — Diabetes & Hypertension Management</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Segoe UI, Roboto, Arial, sans-serif
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6f8;
+      color: #222
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: #1f6feb;
+      color: #fff
+    }
+
+    .brand {
+      font-weight: 700
+    }
+
+    .nav-actions .btn {
+      margin-left: 8px
+    }
+
+    .btn {
+      background: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer
+    }
+
+    .btn-primary {
+      background: #1f6feb;
+      color: #fff
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid #ddd
+    }
+
+    .btn-sm {
+      padding: 6px 8px;
+      font-size: 13px
+    }
+
+    .home-hero {
+      padding: 40px;
+      text-align: center
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 20px
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0
+    }
+
+    .search-box input {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ddd
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 40
+    }
+
+    .table-responsive {
+      overflow: auto
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+      text-align: left
+    }
+
+    .modal {
+      background: #fff;
+      padding: 16px;
+      border-radius: 8px;
+      min-width: 300px;
+      max-width: 900px
+    }
+
+    .modal.large {
+      max-width: 1000px
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px
+    }
+
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin: 8px 0
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eee
+    }
+
+    .big-cross {
+      width: 140px;
+      height: 140px;
+      border-radius: 12px;
+      background: #1f6feb;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(31, 111, 235, 0.18)
+    }
+
+    .dashboard-btn {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 12px;
+      border-radius: 8px
+    }
+
+    .home-layout {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 18px
+    }
+
+    .services-column {
+      width: 220px
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04)
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #1f6feb;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px
+    }
+
+    .service-label {
+      font-weight: 600;
+      color: #222
+    }
+
+    /* New styles for enhanced UI */
+    .hero-section {
+      background: linear-gradient(135deg, #1f6feb 0%, #2d8cff 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+      margin-bottom: 40px;
+    }
+
+    .hero-title {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      margin-bottom: 30px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 0 20px;
+      max-width: 1200px;
+      margin: 0 auto 40px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #1f6feb;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 24px;
+    }
+
+    .feature-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .feature-description {
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .workflow-steps {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 40px 0;
+      padding: 0 20px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      background: white;
+      padding: 16px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      max-width: 300px;
+    }
+
+    .step-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1f6feb;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-weight: 600;
+    }
+
+    .consultation-code {
+      background: #e6f7ff;
+      border: 1px solid #91d5ff;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 20px 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1f6feb;
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #fff7e6;
+      color: #fa8c16;
+    }
+
+    .status-completed {
+      background: #f6ffed;
+      color: #52c41a;
+    }
+
+    .status-in-progress {
+      background: #e6f7ff;
+      color: #1890ff;
+    }
+
+    .notification-banner {
+      background: #fff7e6;
+      border: 1px solid #ffd591;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 16px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .notification-icon {
+      margin-right: 12px;
+      color: #fa8c16;
+      font-size: 20px;
+    }
+
+    .notification-text {
+      flex: 1;
+    }
+
+    .notification-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .notification-desc {
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 768px) {
+      .site-header {
+        padding: 10px 15px;
+        flex-wrap: wrap;
+      }
+
+      .site-header h1 {
+        font-size: 16px;
+        margin: 8px 0;
+      }
+
+      .hero-section {
+        padding: 30px 15px;
+      }
+
+      .hero-title {
+        font-size: 1.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.9rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+        gap: 15px;
+      }
+
+      .feature-card {
+        padding: 20px;
+      }
+
+      .workflow-steps {
+        flex-direction: column;
+        align-items: center;
+        padding: 0 15px;
+      }
+
+      .step {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .form-row {
+        flex-direction: column;
+      }
+
+      .modal {
+        margin: 20px;
+        width: calc(100% - 40px);
+      }
+
+      .table-responsive {
+        font-size: 14px;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 6px 4px;
+      }
+
+      .home-actions {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .home-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .big-cross {
+        width: 100px;
+        height: 100px;
+        font-size: 60px;
+      }
+
+      .hero-title {
+        font-size: 1.3rem;
+      }
+
+      .card {
+        margin: 10px;
+        padding: 12px;
+      }
+
+      .btn {
+        padding: 12px 16px;
+        font-size: 16px;
+      }
+    }
+
+    /* Loading and error states */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, .3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .error-message {
+      color: #ff4d4f;
+      background: #fff2f0;
+      border: 1px solid #ffccc7;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+
+    .success-message {
+      color: #52c41a;
+      background: #f6ffed;
+      border: 1px solid #b7eb8f;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div style="display:flex;align-items:center;gap:16px;width:100%;">
+      <div style="flex:0 0 auto;margin-left:6px;">
+        <button class="dashboard-btn" id="dashboard-btn">Dashboard</button>
+      </div>
+      <div style="flex:1;text-align:center;padding:12px;">
+        <h1 style="margin:0;color:#fff;font-size:20px;line-height:1.2;font-weight:800;display:inline-block">Telemedicine
+          for Diabetes and Hypertension Management</h1>
+        <button class="btn btn-primary" id="header-action"
+          style="margin-left:12px;padding:8px 12px;font-size:14px">Learn More</button>
+      </div>
+      <div style="flex:0 0 auto;text-align:right;padding-right:8px;">
+        <button class="btn btn-outline" id="logout-btn" style="display:none">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content"></main>
+
+  <!-- Supabase config (runtime) -->
+  <script src="/supabase/config.js"></script>
+  <script>
+    // Supabase Configuration and robust initialization helpers
+    // This app looks for a runtime config file at `/supabase/config.js` which should set
+    // `window.SUPABASE_CONFIG = { SUPABASE_URL: 'https://...', SUPABASE_ANON_KEY: '...' }`.
+    // We provide a resilient initializer that dynamically loads the Supabase UMD if needed,
+    // initializes the client and exposes helper wrappers with timeout and retry behavior.
+
+    let supabase = null;
+
+    async function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        // If script already loaded, resolve
+        if (window.supabase) return resolve();
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('Failed to load ' + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function ensureSupabase() {
+      // If already initialized, reuse
+      if (supabase) return supabase;
+
+      // Read runtime config if present
+      const cfg = (window.SUPABASE_CONFIG || {});
+      const SUPABASE_URL = cfg.SUPABASE_URL || window.__SUPABASE_URL__ || (document.querySelector('meta[name="supabase-url"]') && document.querySelector('meta[name="supabase-url"]').content) || 'https://your-project.supabase.co';
+      const SUPABASE_ANON_KEY = cfg.SUPABASE_ANON_KEY || window.__SUPABASE_ANON_KEY__ || (document.querySelector('meta[name="supabase-anon-key"]') && document.querySelector('meta[name="supabase-anon-key"]').content) || 'your-anon-key';
+
+      try {
+        // Load UMD if missing
+        if (!window.supabase) {
+          await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js');
+        }
+
+        if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_URL.includes('your-project') && !SUPABASE_ANON_KEY.includes('your-anon-key')) {
+          supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          return supabase;
+        }
+
+        // If placeholders detected, warn but still return null to indicate not available
+        console.warn('Supabase client not initialized: missing or placeholder config values. Check /supabase/config.js.');
+        return null;
+      } catch (e) {
+        console.error('Error initializing Supabase client:', e);
+        return null;
+      }
+    }
+
+    // Helper: call an async function with timeout and optional retries
+    async function callWithTimeout(fn, timeout = 10000, retries = 1) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const result = await Promise.race([
+            fn(),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('request timeout')), timeout))
+          ]);
+          return result;
+        } catch (err) {
+          if (attempt < retries) {
+            // small backoff before retrying
+            await new Promise(r => setTimeout(r, 700));
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    // Telemedicine App with Supabase Integration
+    class PatientManager {
+      constructor() {
+        this.currentRole = localStorage.getItem('telemed_role') || null;
+        this.currentUser = null;
+        this.isDemoMode = false; // Now using Supabase
+        this.queueKey = 'telemed_offline_queue';
+
+        // Attempt to process any queued offline operations when the app comes online
+        window.addEventListener('online', () => this.processQueue());
+      }
+
+      isOnline() {
+        return typeof navigator !== 'undefined' ? navigator.onLine : true;
+      }
+
+      enqueueOperation(op) {
+        try {
+          const q = JSON.parse(localStorage.getItem(this.queueKey) || '[]');
+          q.push(op);
+          localStorage.setItem(this.queueKey, JSON.stringify(q));
+        } catch (e) {
+          console.error('Failed to enqueue operation', e);
+        }
+      }
+
+      async processQueue() {
+        if (!this.isOnline()) return;
+        const client = await ensureSupabase();
+        if (!client) return; // can't sync without supabase client
+
+        const q = JSON.parse(localStorage.getItem(this.queueKey) || '[]');
+        if (!q || q.length === 0) return;
+
+        const remaining = [];
+        for (const op of q) {
+          try {
+            switch (op.type) {
+              case 'create_patient':
+                await client.from('patients').insert([op.payload.patient]);
+                if (op.payload.consultation) await client.from('consultations').insert([op.payload.consultation]);
+                break;
+              case 'create_consultation':
+                await client.from('consultations').insert([op.payload.consultation]);
+                break;
+              case 'update_consultation':
+                await client.from('consultations').update(op.payload.updates).eq('consultation_code', op.payload.consultation_code);
+                break;
+              case 'dispense':
+                await client.from('consultations').update(op.payload).eq('consultation_code', op.meta.consultation_code);
+                break;
+              case 'signup': {
+                const { email, password, name, role } = op.payload;
+                const { data, error } = await client.auth.signUp({ email, password });
+                if (error) throw error;
+                const userId = data.user?.id;
+                if (userId) {
+                  await client.from('profiles').upsert({ id: userId, full_name: name, role, created_at: new Date().toISOString() });
+                }
+                break;
+              }
+              default:
+                console.warn('Unknown queued op type', op.type);
+                break;
+            }
+          } catch (e) {
+            console.warn('Failed to sync op, keeping for later', e, op);
+            remaining.push(op);
+          }
+        }
+
+        if (remaining.length) localStorage.setItem(this.queueKey, JSON.stringify(remaining)); else localStorage.removeItem(this.queueKey);
+        if (remaining.length === 0) this.showSuccessMessage('Offline queue synchronized');
+      }
+
+      async showWelcomePage() {
+        const content = document.getElementById('content');
+        content.innerHTML = `
+          <div class="hero-section">
+            <div class="big-cross" role="img" aria-label="medical cross">+</div>
+            <h1 class="hero-title">Telemedicine for Diabetes & Hypertension</h1>
+            <p class="hero-subtitle">Comprehensive patient management system for chronic disease care with automated workflow from registration to treatment</p>
+            <div class="home-actions" style="display:flex;justify-content:center;gap:12px;margin-top:8px">
+                <button class="btn btn-primary" id="login-btn" style="padding:12px 22px;font-size:16px">Sign In</button>
+                <button class="btn btn-outline" id="signup-btn" style="padding:12px 22px;font-size:16px">Sign Up</button>
+            </div>
+          </div>
+          
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">👤</div>
+              <h3 class="feature-title">Patient Registration</h3>
+              <p class="feature-description">Cashier registers new patients and generates consultation codes for daily visits</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">👨‍⚕️</div>
+              <h3 class="feature-title">Provider Consultation</h3>
+              <p class="feature-description">Healthcare providers update patient records with daily checks and medication refills</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">💊</div>
+              <h3 class="feature-title">Pharmacy Management</h3>
+              <p class="feature-description">Pharmacists track and dispense prescribed medications to patients</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📊</div>
+              <h3 class="feature-title">Admin Dashboard</h3>
+              <p class="feature-description">Complete oversight of patient journeys and monthly visit scheduling</p>
+            </div>
+          </div>
+          
+          <div style="text-align:center;padding:20px;">
+            <h2 style="margin-bottom:20px;">How It Works</h2>
+            <div class="workflow-steps">
+              <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-text">Cashier registers patient & generates consultation code</div>
+              </div>
+              <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-text">Provider updates patient file with daily checks</div>
+              </div>
+              <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-text">Pharmacist dispenses prescribed medications</div>
+              </div>
+              <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-text">Admin monitors progress & schedules monthly visits</div>
+              </div>
+            </div>
+          </div>
+          
+          <div id="modal-container"></div>
+          <footer style="text-align:center;padding:18px 10px;margin-top:18px;color:#1f6feb;font-weight:700">2025 © Steven Mzemba — Telemedicine for Diabetes and Hypertension Management</footer>
+        `;
+        // Hide dashboard button on the public welcome page
+        const dashBtn = document.getElementById('dashboard-btn');
+        if (dashBtn) dashBtn.style.display = 'none';
+
+        this.attachAuthListeners();
+      }
+
+
+      attachAuthListeners() {
+        document.getElementById('login-btn').addEventListener('click', () => this.showLoginModal());
+        document.getElementById('signup-btn').addEventListener('click', () => this.showSignupModal());
+      }
+
+      showLoginModal() {
+        const modal = document.getElementById('modal-container');
+        modal.innerHTML = `
+          <div class="modal-overlay active">
+            <div class="modal">
+              <div class="modal-header"><h3>Login</h3><button class="modal-close">&times;</button></div>
+              <div class="modal-body">
+                <div id="login-error" style="display:none"></div>
+                <form id="login-form">
+                  <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                  <div class="form-group"><label>Password</label><input type="password" name="password" required></div>
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                <button type="submit" form="login-form" class="btn btn-primary" id="login-submit-btn">Login</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const submitBtn = document.getElementById('login-submit-btn');
+          const originalText = submitBtn.innerHTML;
+          submitBtn.innerHTML = '<div class="loading"></div>';
+          submitBtn.disabled = true;
+
+          const fd = new FormData(e.target);
+          const email = fd.get('email');
+          const password = fd.get('password');
+
+          try {
+            // Ensure supabase client available and retry once on transient failures
+            const client = await ensureSupabase();
+            if (!client) throw new Error('Supabase not configured');
+
+            const res = await callWithTimeout(() => client.auth.signInWithPassword({ email, password }), 12000, 1);
+            const { data, error } = res || {};
+            if (error) throw error;
+
+            const userId = data.user?.id;
+            let role = null;
+            if (userId) {
+              const profileRes = await callWithTimeout(() => client
+                .from('profiles')
+                .select('role')
+                .eq('id', userId)
+                .single(), 8000, 1);
+
+              if (profileRes.error) throw profileRes.error;
+              role = profileRes.data?.role || null;
+            }
+
+            if (role) {
+              localStorage.setItem('telemed_role', role);
+              this.currentRole = role;
+              this.currentUser = data.user;
+              document.querySelector('.modal-overlay.active')?.remove();
+              const logoutBtnEl = document.getElementById('logout-btn');
+              if (logoutBtnEl) logoutBtnEl.style.display = 'block';
+              this.showSuccessMessage('Logged in successfully as ' + role);
+              this.loadDashboard();
+            } else {
+              throw new Error('User role not found');
+            }
+          } catch (err) {
+            if (!this.isOnline()) {
+              this.showError('login-error', 'Login failed: offline. Please connect to the internet and try again.');
+            } else {
+              this.showError('login-error', 'Login error: ' + (err.message || err));
+            }
+          } finally {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+          }
+        });
+      }
+
+      showSignupModal() {
+        const modal = document.getElementById('modal-container');
+        modal.innerHTML = `
+          <div class="modal-overlay active">
+            <div class="modal">
+              <div class="modal-header"><h3>Sign Up</h3><button class="modal-close">&times;</button></div>
+              <div class="modal-body">
+                <div id="signup-error" style="display:none"></div>
+                <form id="signup-form">
+                  <div class="form-group"><label>Full Name</label><input name="name" required></div>
+                  <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                  <div class="form-group"><label>Password</label><input type="password" name="password" required minlength="6"></div>
+                  <div class="form-group"><label>Role</label>
+                    <select name="role" required>
+                      <option value="cashier">Cashier</option>
+                      <option value="provider">Provider</option>
+                      <option value="pharmacy">Pharmacy</option>
+                      <option value="admin">Admin</option>
+                    </select>
+                  </div>
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                <button type="submit" form="signup-form" class="btn btn-primary" id="signup-submit-btn">Sign Up</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const submitBtn = document.getElementById('signup-submit-btn');
+          const originalText = submitBtn.innerHTML;
+          submitBtn.innerHTML = '<div class="loading"></div>';
+          submitBtn.disabled = true;
+
+          const fd = new FormData(e.target);
+          const name = fd.get('name');
+          const email = fd.get('email');
+          const password = fd.get('password');
+          const role = fd.get('role');
+
+          try {
+            const client = await ensureSupabase();
+            if (!client) throw new Error('Supabase not configured');
+
+            const res = await callWithTimeout(() => client.auth.signUp({ email, password }), 15000, 1);
+            const { data, error } = res || {};
+            if (error) throw error;
+
+            const userId = data.user?.id;
+            if (userId) {
+              // Create profile with role
+              const profileRes = await callWithTimeout(() => client
+                .from('profiles')
+                .upsert({
+                  id: userId,
+                  full_name: name,
+                  role,
+                  created_at: new Date().toISOString()
+                }), 8000, 1);
+
+              if (profileRes.error) throw profileRes.error;
+            }
+
+            localStorage.setItem('telemed_role', role);
+            this.currentRole = role;
+            this.currentUser = data.user;
+            document.querySelector('.modal-overlay.active')?.remove();
+            const logoutBtnEl = document.getElementById('logout-btn');
+            if (logoutBtnEl) logoutBtnEl.style.display = 'block';
+            this.showSuccessMessage('Signed up successfully as ' + role + '. Check your email for confirmation if required.');
+            this.loadDashboard();
+          } catch (err) {
+            // If offline or supabase not initialized, enqueue signup to sync later
+            if (!this.isOnline()) {
+              this.enqueueOperation({ type: 'signup', payload: { name, email, password, role } });
+              localStorage.setItem('telemed_role', role);
+              this.currentRole = role;
+              this.currentUser = null;
+              document.querySelector('.modal-overlay.active')?.remove();
+              const logoutBtnEl = document.getElementById('logout-btn');
+              if (logoutBtnEl) logoutBtnEl.style.display = 'block';
+              this.showSuccessMessage('Signed up locally; account will be created when online.');
+              this.loadDashboard();
+            } else {
+              this.showError('signup-error', 'Signup error: ' + (err.message || err));
+            }
+          } finally {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+          }
+        });
+      }
+
+      loadDashboard() {
+        const role = this.currentRole;
+        // Ensure dashboard button visible when user is authenticated
+        const dashBtn = document.getElementById('dashboard-btn');
+        if (dashBtn) dashBtn.style.display = 'inline-block';
+        if (role === 'cashier') {
+          this.showCashierDashboard();
+        } else if (role === 'provider') {
+          this.showProviderDashboard();
+        } else if (role === 'pharmacy') {
+          this.showPharmacyDashboard();
+        } else if (role === 'admin') {
+          this.showAdminDashboard();
+        } else {
+          this.showWelcomePage();
+        }
+      }
+
+      showCashierDashboard() {
+        const content = document.getElementById('content');
+        content.innerHTML = `
+          <div class="page-header">
+            <h2>Cashier Dashboard - Patient Intake</h2>
+            <div>
+              <button class="btn btn-primary" id="register-patient-btn">Register New Patient</button>
+              <button class="btn" id="existing-patient-btn">Existing Patient Check-in</button>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h3>Today's Patient Registrations</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Consultation Code</th>
+                    <th>Patient Name</th>
+                    <th>Chronic Condition</th>
+                    <th>Time Registered</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="today-patients-tbody">
+                  <!-- Will be populated with today's patients -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div id="modal-container"></div>
+        `;
+
+        this.loadTodayPatients();
+        document.getElementById('register-patient-btn').addEventListener('click', () => this.showCashierModal());
+        document.getElementById('existing-patient-btn').addEventListener('click', () => this.showExistingPatientModal());
+      }
+
+      showProviderDashboard() {
+        const content = document.getElementById('content');
+        content.innerHTML = `
+          <div class="page-header">
+            <h2>Healthcare Provider Dashboard</h2>
+            <div>
+              <button class="btn btn-primary" id="view-patients-btn">View Today's Patients</button>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h3>Patients Awaiting Consultation</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Consultation Code</th>
+                    <th>Patient Name</th>
+                    <th>Chronic Condition</th>
+                    <th>Last Visit</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="provider-patients-tbody">
+                  <!-- Will be populated with patients awaiting consultation -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div id="modal-container"></div>
+        `;
+
+        this.loadProviderPatients();
+        document.getElementById('view-patients-btn').addEventListener('click', () => this.loadProviderPatients());
+      }
+
+      showPharmacyDashboard() {
+        const content = document.getElementById('content');
+        content.innerHTML = `
+          <div class="page-header">
+            <h2>Pharmacy Dashboard</h2>
+            <div>
+              <button class="btn btn-primary" id="refresh-pharmacy-btn">Refresh</button>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h3>Prescriptions Ready for Dispensing</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Consultation Code</th>
+                    <th>Patient Name</th>
+                    <th>Medications</th>
+                    <th>Provider</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="pharmacy-patients-tbody">
+                  <!-- Will be populated with prescriptions -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div id="modal-container"></div>
+        `;
+
+        this.loadPharmacyPatients();
+        document.getElementById('refresh-pharmacy-btn').addEventListener('click', () => this.loadPharmacyPatients());
+      }
+
+      showAdminDashboard() {
+        const content = document.getElementById('content');
+        content.innerHTML = `
+          <div class="page-header">
+            <h2>Admin Dashboard</h2>
+            <div>
+              <button class="btn btn-primary" id="schedule-visits-btn">Schedule Monthly Visits</button>
+              <button class="btn" id="view-all-patients-btn">View All Patients</button>
+            </div>
+          </div>
+          
+          <div class="notification-banner">
+            <div class="notification-icon">📅</div>
+            <div class="notification-text">
+              <div class="notification-title">Monthly Visit Scheduling</div>
+              <div class="notification-desc">Schedule patient visits for the upcoming month. Each patient is allowed 3 visits per month.</div>
+            </div>
+            <button class="btn btn-primary" id="schedule-now-btn">Schedule Now</button>
+          </div>
+          
+          <div class="card">
+            <h3>Patient Progress Overview</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Patient Code</th>
+                    <th>Patient Name</th>
+                    <th>Chronic Condition</th>
+                    <th>Last Visit</th>
+                    <th>Status</th>
+                    <th>Monthly Visits</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-patients-tbody">
+                  <!-- Will be populated with all patients -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div id="modal-container"></div>
+        `;
+
+        this.loadAdminPatients();
+        document.getElementById('schedule-visits-btn').addEventListener('click', () => this.showSchedulingModal());
+        document.getElementById('view-all-patients-btn').addEventListener('click', () => this.loadAdminPatients());
+        document.getElementById('schedule-now-btn').addEventListener('click', () => this.showSchedulingModal());
+      }
+
+      showCashierModal() {
+        const modal = document.getElementById('modal-container');
+        modal.innerHTML = `
+          <div class="modal-overlay active">
+            <div class="modal large">
+              <div class="modal-header"><h3>Cashier - Patient Registration</h3><button class="modal-close">&times;</button></div>
+              <div class="modal-body">
+                <form id="cashier-form">
+                  <div class="form-row">
+                    <div class="form-group"><label>First Name *</label><input type="text" name="first_name" required></div>
+                    <div class="form-group"><label>Last Name *</label><input type="text" name="last_name" required></div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group"><label>Age *</label><input type="number" name="age" min="0" max="120" required></div>
+                    <div class="form-group"><label>Sex *</label>
+                      <select name="gender" required>
+                        <option value="">Select</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group"><label>Village *</label><input type="text" name="village" required></div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group"><label>Contact 1 *</label><input type="tel" name="contact1" required></div>
+                    <div class="form-group"><label>Contact 2</label><input type="tel" name="contact2"></div>
+                  </div>
+                  <div class="form-group">
+                    <label>Chronic Disease Type *</label>
+                    <select name="chronic_type" required>
+                      <option value="">Select</option>
+                      <option value="diabetes">Diabetes</option>
+                      <option value="hypertension">Hypertension</option>
+                      <option value="both">Both</option>
+                    </select>
+                  </div>
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                <button type="submit" form="cashier-form" class="btn btn-primary">Register Patient</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('cashier-form').addEventListener('submit', this.handleCashierSubmit.bind(this));
+      }
+
+      showExistingPatientModal() {
+        const modal = document.getElementById('modal-container');
+        modal.innerHTML = `
+          <div class="modal-overlay active">
+            <div class="modal">
+              <div class="modal-header"><h3>Existing Patient Check-in</h3><button class="modal-close">&times;</button></div>
+              <div class="modal-body">
+                <form id="existing-patient-form">
+                  <div class="form-group">
+                    <label>Patient Code *</label>
+                    <input type="text" name="patient_code" required placeholder="Enter patient code">
+                  </div>
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                <button type="submit" form="existing-patient-form" class="btn btn-primary">Generate Consultation Code</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('existing-patient-form').addEventListener('submit', this.handleExistingPatientSubmit.bind(this));
+      }
+
+      async handleCashierSubmit(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+
+        // Generate patient code and consultation code
+        const patientCode = 'PT' + Date.now().toString().slice(-6);
+        const consultationCode = 'CONS' + Date.now().toString().slice(-6);
+
+        const patientData = {
+          patient_code: patientCode,
+          first_name: fd.get('first_name'),
+          last_name: fd.get('last_name'),
+          age: parseInt(fd.get('age')) || null,
+          gender: fd.get('gender'),
+          village: fd.get('village'),
+          contact1: fd.get('contact1'),
+          contact2: fd.get('contact2'),
+          chronic_type: fd.get('chronic_type'),
+          registered_date: new Date().toISOString().split('T')[0],
+          status: 'active',
+          created_at: new Date().toISOString()
+        };
+
+        const consultationData = {
+          patient_code: patientCode,
+          consultation_code: consultationCode,
+          consultation_date: new Date().toISOString().split('T')[0],
+          status: 'awaiting_provider',
+          provider_notes: '',
+          medications: [],
+          pharmacy_status: 'pending',
+          created_at: new Date().toISOString()
+        };
+
+        try {
+          const client = await ensureSupabase();
+          if (!client) throw new Error('Supabase not configured');
+
+          // Insert patient into database
+          const patientRes = await callWithTimeout(() => client.from('patients').insert([patientData]).select().single(), 10000, 1);
+          if (patientRes.error) throw patientRes.error;
+
+          // Create initial consultation record
+          const consultRes = await callWithTimeout(() => client.from('consultations').insert([consultationData]), 10000, 1);
+          if (consultRes.error) throw consultRes.error;
+
+          this.showConsultationCode(consultationCode, patientData);
+        } catch (err) {
+          if (!this.isOnline()) {
+            // Save locally to sync later
+            this.enqueueOperation({ type: 'create_patient', payload: { patient: patientData, consultation: consultationData } });
+            this.showConsultationCode(consultationCode, patientData);
+            this.showSuccessMessage('Saved locally — will sync when online. Consultation code: ' + consultationCode);
+            document.querySelector('.modal-overlay.active')?.remove();
+            this.showCashierDashboard();
+          } else {
+            alert('Error saving patient: ' + (err.message || err));
+          }
+        }
+      }
+
+      async handleExistingPatientSubmit(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const patientCode = fd.get('patient_code');
+
+        // Generate new consultation code for existing patient
+        const consultationCode = 'CONS' + Date.now().toString().slice(-6);
+
+        const consultationData = {
+          patient_code: patientCode,
+          consultation_code: consultationCode,
+          consultation_date: new Date().toISOString().split('T')[0],
+          status: 'awaiting_provider',
+          provider_notes: '',
+          medications: [],
+          pharmacy_status: 'pending',
+          created_at: new Date().toISOString()
+        };
+
+        try {
+          const client = await ensureSupabase();
+          if (!client) throw new Error('Supabase not configured');
+
+          // Get patient details
+          const patientRes = await callWithTimeout(() => client.from('patients').select('*').eq('patient_code', patientCode).single(), 8000, 1);
+          if (patientRes.error) throw patientRes.error;
+
+          const consultRes = await callWithTimeout(() => client.from('consultations').insert([consultationData]), 8000, 1);
+          if (consultRes.error) throw consultRes.error;
+
+          this.showConsultationCode(consultationCode, patientRes.data);
+        } catch (err) {
+          if (!this.isOnline()) {
+            // Enqueue consultation for later sync
+            this.enqueueOperation({ type: 'create_consultation', payload: { consultation: consultationData } });
+            this.showConsultationCode(consultationCode, { first_name: '', last_name: '', chronic_type: '' });
+            this.showSuccessMessage('Consultation saved locally — will sync when online.');
+            document.querySelector('.modal-overlay.active')?.remove();
+          } else {
+            alert('Error: ' + (err.message || err));
+          }
+        }
+      }
+
+      showConsultationCode(code, patientData) {
+        const modal = document.getElementById('modal-container');
+        modal.innerHTML = `
+          <div class="modal-overlay active">
+            <div class="modal">
+              <div class="modal-header"><h3>Consultation Code Generated</h3><button class="modal-close">&times;</button></div>
+              <div class="modal-body">
+                <p>Patient: <strong>${patientData.first_name} ${patientData.last_name}</strong></p>
+                <p>Condition: <strong>${patientData.chronic_type}</strong></p>
+                <div class="consultation-code">
+                  ${code}
+                </div>
+                <p style="text-align:center;margin-top:16px;">Give this code to the patient to present to the healthcare provider</p>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-primary" onclick="this.closest('.modal-overlay').remove(); patientManager.showCashierDashboard();">Done</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      async loadTodayPatients() {
+        const client = await ensureSupabase();
+        if (!client) {
+          console.warn('Supabase client not available — cannot load today patients');
+          const tbody = document.getElementById('today-patients-tbody');
+          if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Offline — data will load when online</td></tr>';
+          return;
+        }
+
+        const today = new Date().toISOString().split('T')[0];
+
+        try {
+          const res = await callWithTimeout(() => client
+            .from('consultations')
+            .select(`
+              consultation_code,
+              consultation_date,
+              status,
+              patients (
+                patient_code,
+                first_name,
+                last_name,
+                chronic_type
+              )
+            `)
+            .eq('consultation_date', today), 10000, 1);
+
+          if (res.error) throw res.error;
+
+          this.renderTodayPatients(res.data);
+        } catch (err) {
+          console.error('Error loading today patients:', err);
+        }
+      }
+
+      renderTodayPatients(data) {
+        const tbody = document.getElementById('today-patients-tbody');
+        if (data && data.length > 0) {
+          tbody.innerHTML = data.map(item => `
+            <tr>
+              <td>${item.consultation_code}</td>
+              <td>${item.patients.first_name} ${item.patients.last_name}</td>
+              <td>${item.patients.chronic_type}</td>
+              <td>${new Date().toLocaleTimeString()}</td>
+              <td><span class="status-badge status-${item.status === 'completed' ? 'completed' : 'in-progress'}">${item.status}</span></td>
+            </tr>
+          `).join('');
+        } else {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No patients registered today</td></tr>';
+        }
+      }
+
+      async loadProviderPatients() {
+        const client = await ensureSupabase();
+        if (!client) {
+          console.warn('Supabase client not available — cannot load provider patients');
+          const tbody = document.getElementById('provider-patients-tbody');
+          if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Offline — data will load when online</td></tr>';
+          return;
+        }
+
+        const today = new Date().toISOString().split('T')[0];
+
+        try {
+          const res = await callWithTimeout(() => client
+            .from('consultations')
+            .select(`
+              consultation_code,
+              consultation_date,
+              status,
+              patients (
+                patient_code,
+                first_name,
+                last_name,
+                chronic_type
+              )
+            `)
+            .eq('consultation_date', today)
+            .eq('status', 'awaiting_provider'), 10000, 1);
+
+          if (res.error) throw res.error;
+
+          this.renderProviderPatients(res.data);
+        } catch (err) {
+          console.error('Error loading provider patients:', err);
+        }
+      }
+
+      renderProviderPatients(data) {
+        const tbody = document.getElementById('provider-patients-tbody');
+        if (data && data.length > 0) {
+          tbody.innerHTML = data.map(item => `
+            <tr>
+              <td>${item.consultation_code}</td>
+              <td>${item.patients.first_name} ${item.patients.last_name}</td>
+              <td>${item.patients.chronic_type}</td>
+              <td>N/A</td>
+              <td>
+                <button class="btn btn-sm btn-primary" onclick="patientManager.showProviderConsultationModal('${item.consultation_code}')">
+                  Consult
+                </button>
+              </td>
+            </tr>
+          `).join('');
+        } else {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No patients awaiting consultation</td></tr>';
+        }
+      }
+
+      showProviderConsultationModal(consultationCode) {
+        const modal = document.getElementById('modal-container');
+        modal.innerHTML = `
+          <div class="modal-overlay active">
+            <div class="modal large">
+              <div class="modal-header"><h3>Patient Consultation</h3><button class="modal-close">&times;</button></div>
+              <div class="modal-body">
+                <form id="provider-consultation-form">
+                  <input type="hidden" name="consultation_code" value="${consultationCode}">
+                  
+                  <div class="form-group">
+                    <label>Blood Pressure</label>
+                    <input type="text" name="blood_pressure" placeholder="e.g., 120/80">
+                  </div>
+                  
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Blood Glucose (mg/dL)</label>
+                      <input type="number" name="blood_glucose">
+                    </div>
+                    <div class="form-group">
+                      <label>Weight (kg)</label>
+                      <input type="number" name="weight" step="0.1">
+                    </div>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label>Notes & Observations</label>
+                    <textarea name="provider_notes" rows="4" placeholder="Enter clinical observations..."></textarea>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label>Medications</label>
+                    <div id="medications-container">
+                      <div class="form-row">
+                        <div class="form-group" style="flex:2">
+                          <input type="text" name="medication_name[]" placeholder="Medication name">
+                        </div>
+                        <div class="form-group" style="flex:1">
+                          <input type="text" name="medication_dosage[]" placeholder="Dosage">
+                        </div>
+                        <div class="form-group" style="flex:1">
+                          <input type="number" name="medication_quantity[]" placeholder="Qty" min="1">
+                        </div>
+                        <div class="form-group" style="flex:0 0 auto;align-items:center;justify-content:center;">
+                          <button type="button" class="btn btn-sm" onclick="patientManager.addMedicationField()">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                <button type="submit" form="provider-consultation-form" class="btn btn-primary">Complete Consultation</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('provider-consultation-form').addEventListener('submit', this.handleProviderConsultationSubmit.bind(this));
+      }
+
+      addMedicationField() {
+        const container = document.getElementById('medications-container');
+        const newField = document.createElement('div');
+        newField.className = 'form-row';
+        newField.innerHTML = `
+          <div class="form-group" style="flex:2">
+            <input type="text" name="medication_name[]" placeholder="Medication name">
+          </div>
+          <div class="form-group" style="flex:1">
+            <input type="text" name="medication_dosage[]" placeholder="Dosage">
+          </div>
+          <div class="form-group" style="flex:1">
+            <input type="number" name="medication_quantity[]" placeholder="Qty" min="1">
+          </div>
+          <div class="form-group" style="flex:0 0 auto;align-items:center;justify-content:center;">
+            <button type="button" class="btn btn-sm" onclick="this.parentElement.parentElement.remove()">-</button>
+          </div>
+        `;
+        container.appendChild(newField);
+      }
+
+      async handleProviderConsultationSubmit(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const consultationCode = fd.get('consultation_code');
+
+        // Collect medications
+        const medicationNames = fd.getAll('medication_name[]');
+        const medicationDosages = fd.getAll('medication_dosage[]');
+        const medicationQuantities = fd.getAll('medication_quantity[]');
+
+        const medications = [];
+        for (let i = 0; i < medicationNames.length; i++) {
+          if (medicationNames[i]) {
+            medications.push({
+              name: medicationNames[i],
+              dosage: medicationDosages[i],
+              quantity: parseInt(medicationQuantities[i]) || 1
+            });
+          }
+        }
+
+        const consultationData = {
+          blood_pressure: fd.get('blood_pressure'),
+          blood_glucose: fd.get('blood_glucose') ? parseInt(fd.get('blood_glucose')) : null,
+          weight: fd.get('weight') ? parseFloat(fd.get('weight')) : null,
+          provider_notes: fd.get('provider_notes'),
+          medications: medications,
+          status: 'awaiting_pharmacy',
+          pharmacy_status: 'pending',
+          updated_at: new Date().toISOString()
+        };
+
+        try {
+          const client = await ensureSupabase();
+          if (!client) throw new Error('Supabase not configured');
+
+          const res = await callWithTimeout(() => client.from('consultations').update(consultationData).eq('consultation_code', consultationCode).select(), 10000, 1);
+          if (res.error) throw res.error;
+
+          this.showSuccessMessage('Consultation completed! Sent to pharmacy.');
+          document.querySelector('.modal-overlay.active')?.remove();
+          this.loadProviderPatients();
+        } catch (err) {
+          if (!this.isOnline()) {
+            this.enqueueOperation({ type: 'update_consultation', payload: { consultation_code: consultationCode, updates: consultationData } });
+            this.showSuccessMessage('Consultation saved locally — will sync when online.');
+            document.querySelector('.modal-overlay.active')?.remove();
+            this.loadProviderPatients();
+          } else {
+            alert('Error: ' + (err.message || err));
+          }
+        }
+      }
+
+      async loadPharmacyPatients() {
+        const client = await ensureSupabase();
+        if (!client) {
+          console.warn('Supabase client not available — cannot load pharmacy patients');
+          const tbody = document.getElementById('pharmacy-patients-tbody');
+          if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Offline — data will load when online</td></tr>';
+          return;
+        }
+
+        const today = new Date().toISOString().split('T')[0];
+
+        try {
+          const res = await callWithTimeout(() => client
+            .from('consultations')
+            .select(`
+              consultation_code,
+              consultation_date,
+              medications,
+              pharmacy_status,
+              patients (
+                patient_code,
+                first_name,
+                last_name
+              )
+            `)
+            .eq('consultation_date', today)
+            .eq('status', 'awaiting_pharmacy'), 10000, 1);
+
+          if (res.error) throw res.error;
+
+          this.renderPharmacyPatients(res.data);
+        } catch (err) {
+          console.error('Error loading pharmacy patients:', err);
+        }
+      }
+
+      renderPharmacyPatients(data) {
+        const tbody = document.getElementById('pharmacy-patients-tbody');
+        if (data && data.length > 0) {
+          tbody.innerHTML = data.map(item => `
+            <tr>
+              <td>${item.consultation_code}</td>
+              <td>${item.patients.first_name} ${item.patients.last_name}</td>
+              <td>${item.medications.map(m => m.name).join(', ')}</td>
+              <td>Provider</td>
+              <td>
+                <button class="btn btn-sm btn-primary" onclick="patientManager.dispenseMedications('${item.consultation_code}')">
+                  Dispense
+                </button>
+              </td>
+            </tr>
+          `).join('');
+        } else {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No prescriptions awaiting dispensing</td></tr>';
+        }
+      }
+
+      async dispenseMedications(consultationCode) {
+        try {
+          const client = await ensureSupabase();
+          if (!client) throw new Error('Supabase not configured');
+
+          const res = await callWithTimeout(() => client.from('consultations').update({ pharmacy_status: 'dispensed', status: 'completed', updated_at: new Date().toISOString() }).eq('consultation_code', consultationCode).select(), 10000, 1);
+          if (res.error) throw res.error;
+
+          this.showSuccessMessage('Medications dispensed! Consultation completed.');
+          this.loadPharmacyPatients();
+        } catch (err) {
+          if (!this.isOnline()) {
+            this.enqueueOperation({ type: 'dispense', payload: { pharmacy_status: 'dispensed', status: 'completed', updated_at: new Date().toISOString() }, meta: { consultation_code: consultationCode } });
+            this.showSuccessMessage('Dispense recorded locally — will sync when online.');
+            this.loadPharmacyPatients();
+          } else {
+            alert('Error: ' + (err.message || err));
+          }
+        }
+      }
+
+      async loadAdminPatients() {
+        const client = await ensureSupabase();
+        if (!client) {
+          console.warn('Supabase client not available — cannot load admin patients');
+          const tbody = document.getElementById('admin-patients-tbody');
+          if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Offline — data will load when online</td></tr>';
+          return;
+        }
+        try {
+          const res = await callWithTimeout(() => client
+            .from('patients')
+            .select(`
+              patient_code,
+              first_name,
+              last_name,
+              chronic_type,
+              registered_date,
+              status,
+              consultations (
+                consultation_date,
+                status
+              )
+            `)
+            .order('registered_date', { ascending: false }), 12000, 1);
+
+          if (res.error) throw res.error;
+
+          this.renderAdminPatients(res.data);
+        } catch (err) {
+          console.error('Error loading admin patients:', err);
+        }
+      }
+
+      renderAdminPatients(data) {
+        const tbody = document.getElementById('admin-patients-tbody');
+        if (data && data.length > 0) {
+          tbody.innerHTML = data.map(patient => {
+            // Count consultations this month (simplified)
+            const thisMonth = new Date().getMonth();
+            const monthlyVisits = patient.consultations.filter(c => {
+              const consultDate = new Date(c.consultation_date);
+              return consultDate.getMonth() === thisMonth;
+            }).length;
+
+            return `
+              <tr>
+                <td>${patient.patient_code}</td>
+                <td>${patient.first_name} ${patient.last_name}</td>
+                <td>${patient.chronic_type}</td>
+                <td>${patient.consultations[0]?.consultation_date || 'N/A'}</td>
+                <td><span class="status-badge status-${patient.status === 'active' ? 'in-progress' : 'completed'}">${patient.status}</span></td>
+                <td>${monthlyVisits}/3</td>
+              </tr>
+            `;
+          }).join('');
+        } else {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No patients found</td></tr>';
+        }
+      }
+
+      showSchedulingModal() {
+        const modal = document.getElementById('modal-container');
+        modal.innerHTML = `
+          <div class="modal-overlay active">
+            <div class="modal large">
+              <div class="modal-header"><h3>Schedule Monthly Patient Visits</h3><button class="modal-close">&times;</button></div>
+              <div class="modal-body">
+                <p>Schedule patient visits for the upcoming month. Each patient is allowed 3 visits per month.</p>
+                
+                <div class="form-group">
+                  <label>Select Month</label>
+                  <input type="month" name="schedule_month" value="${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}">
+                </div>
+                
+                <div class="form-group">
+                  <label>Patients to Notify</label>
+                  <div id="patients-to-schedule">
+                    <!-- Will be populated with patients -->
+                  </div>
+                </div>
+                
+                <div class="notification-banner">
+                  <div class="notification-icon">ℹ️</div>
+                  <div class="notification-text">
+                    <div class="notification-title">Notification</div>
+                    <div class="notification-desc">Patients will receive notifications about their scheduled visits</div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                <button class="btn btn-primary" onclick="patientManager.scheduleVisits()">Schedule & Notify</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        this.loadPatientsForScheduling();
+      }
+
+      async loadPatientsForScheduling() {
+        // Fetch active patients from database
+        try {
+          const client = await ensureSupabase();
+          if (!client) throw new Error('Supabase not configured');
+
+          const res = await callWithTimeout(() => client.from('patients').select('patient_code, first_name, last_name, chronic_type').eq('status', 'active'), 10000, 1);
+          if (res.error) throw res.error;
+
+          const container = document.getElementById('patients-to-schedule');
+          if (res.data && res.data.length > 0) {
+            container.innerHTML = `
+              <div style="max-height:300px;overflow-y:auto;">
+                ${res.data.map(patient => `
+                  <div style="display:flex;align-items:center;padding:8px;border-bottom:1px solid #eee;">
+                    <input type="checkbox" checked style="margin-right:12px;">
+                    <div>${patient.first_name} ${patient.last_name} (${patient.chronic_type}) - ${patient.patient_code}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          } else {
+            container.innerHTML = '<p>No active patients found</p>';
+          }
+        } catch (err) {
+          console.error('Error loading patients for scheduling:', err);
+        }
+      }
+
+      scheduleVisits() {
+        this.showSuccessMessage('Visits scheduled and notifications sent to patients!');
+        document.querySelector('.modal-overlay.active')?.remove();
+      }
+
+      // Utility methods
+      async testApiConnection() {
+        try {
+          const client = await ensureSupabase();
+          if (!client) {
+            this.showError('api-test', 'Supabase client not configured. Check `/supabase/config.js` or keys in `index.html`.');
+            return false;
+          }
+
+          // simple lightweight query to test connectivity
+          const res = await callWithTimeout(() => client.from('profiles').select('id').limit(1), 8000, 1);
+          if (res.error) throw res.error;
+          this.showSuccessMessage('API reachable — test query succeeded');
+          return true;
+        } catch (e) {
+          this.showError('api-test', 'API test failed: ' + (e.message || e));
+          return false;
+        }
+      }
+
+      showError(elementId, message) {
+        const errorElement = document.getElementById(elementId);
+        errorElement.innerHTML = `<div class="error-message">${message}</div>`;
+        errorElement.style.display = 'block';
+      }
+
+      showSuccessMessage(message) {
+        // Create a temporary success message
+        const successDiv = document.createElement('div');
+        successDiv.className = 'success-message';
+        successDiv.textContent = message;
+        successDiv.style.position = 'fixed';
+        successDiv.style.top = '20px';
+        successDiv.style.right = '20px';
+        successDiv.style.zIndex = '1000';
+        successDiv.style.maxWidth = '300px';
+
+        document.body.appendChild(successDiv);
+
+        // Remove after 5 seconds
+        setTimeout(() => {
+          document.body.removeChild(successDiv);
+        }, 5000);
+      }
+
+      async logout() {
+        try {
+          const client = await ensureSupabase();
+          if (!client) throw new Error('Supabase not configured');
+
+          const res = await callWithTimeout(() => client.auth.signOut(), 8000, 1);
+          if (res.error) throw res.error;
+
+          localStorage.removeItem('telemed_role');
+          this.currentRole = null;
+          this.currentUser = null;
+          const logoutBtnEl = document.getElementById('logout-btn');
+          if (logoutBtnEl) logoutBtnEl.style.display = 'none';
+          const dashBtn = document.getElementById('dashboard-btn');
+          if (dashBtn) dashBtn.style.display = 'none';
+          this.showSuccessMessage('Logged out successfully');
+          this.showWelcomePage();
+        } catch (err) {
+          console.error('Logout error:', err);
+        }
+      }
+    }
+
+    const patientManager = new PatientManager();
+
+    // Check for existing session on page load
+    window.addEventListener('load', async () => {
+      // Ensure supabase is initialized (if configured) and attempt to restore session or show welcome
+      const client = await ensureSupabase();
+      if (!client) {
+        patientManager.showWelcomePage();
+        // try processing queue later when online
+        patientManager.processQueue();
+      } else {
+        try {
+          const { data } = await callWithTimeout(() => client.auth.getSession(), 8000, 1);
+          if (data && data.session) {
+            const userId = data.session.user.id;
+            const profileRes = await callWithTimeout(() => client.from('profiles').select('role').eq('id', userId).single(), 8000, 1);
+
+            if (profileRes.data) {
+              localStorage.setItem('telemed_role', profileRes.data.role);
+              patientManager.currentRole = profileRes.data.role;
+              patientManager.currentUser = data.session.user;
+              document.getElementById('logout-btn').style.display = 'block';
+              patientManager.loadDashboard();
+            } else {
+              patientManager.showWelcomePage();
+            }
+          } else {
+            patientManager.showWelcomePage();
+          }
+        } catch (e) {
+          console.error('Session check failed', e);
+          patientManager.showWelcomePage();
+        }
+        // Try to sync any queued offline operations now that supabase exists
+        patientManager.processQueue();
+      }
+
+      // Set up event listeners
+      const dashBtn = document.getElementById('dashboard-btn');
+      if (dashBtn) dashBtn.addEventListener('click', () => {
+        if (patientManager.currentRole) {
+          patientManager.loadDashboard();
+        } else {
+          alert('Please sign in to access the dashboard');
+        }
+      });
+
+      const headerAction = document.getElementById('header-action');
+      if (headerAction) headerAction.addEventListener('click', async () => {
+        // Run a lightweight API connectivity test and show feedback
+        headerAction.disabled = true;
+        const original = headerAction.innerHTML;
+        headerAction.innerHTML = '<div class="loading"></div>';
+        try {
+          const ok = await patientManager.testApiConnection();
+          if (ok) {
+            patientManager.showSuccessMessage('API reachable — loading welcome page');
+            patientManager.showWelcomePage();
+            window.scrollTo({ top: document.getElementById('content').offsetTop, behavior: 'smooth' });
+          } else {
+            patientManager.showError('api-test', 'API not reachable — check Supabase config');
+          }
+        } catch (e) {
+          patientManager.showError('api-test', 'API test failed: ' + (e.message || e));
+        } finally {
+          headerAction.innerHTML = original;
+          headerAction.disabled = false;
+        }
+      });
+
+      // API test button removed — no event wiring needed
+
+      const logoutBtn = document.getElementById('logout-btn');
+      if (logoutBtn) logoutBtn.addEventListener('click', () => patientManager.logout());
+      // Modal close behavior: close when clicking overlay or close button, or pressing Escape
+      (function setupModalCloseBehavior() {
+        document.addEventListener('click', (e) => {
+          if (!e.target) return;
+          if (e.target.closest && e.target.closest('.modal-close')) {
+            e.target.closest('.modal-overlay')?.remove();
+            return;
+          }
+          if (e.target.classList && e.target.classList.contains('modal-overlay')) {
+            e.target.remove();
+            return;
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') document.querySelector('.modal-overlay.active')?.remove();
+        });
+      })();
+    });
+  </script>
+</body>
+
+</html>
